@@ -2,6 +2,7 @@ export const WA = '2348092253128';
 export const PHONE_DISPLAY = '0809 225 3128';
 export const PHONE_TEL = '+2348092253128';
 export const A = import.meta.env.BASE_URL + 'assets/';
+export const IMG = import.meta.env.BASE_URL + 'img/';
 
 // Sample menu: slots for Rex's real dishes and prices.
 const slot = (cat, n, price) => ({ id: `${cat}-${n}`, name: `Your dish ${n}`, note: 'Rex adds the real dish here', price });

@@ -1,18 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MENU, ALL, REVIEWS, WA, PHONE_DISPLAY, PHONE_TEL, A, naira } from './data.js';
+import { MENU, ALL, REVIEWS, WA, PHONE_DISPLAY, PHONE_TEL, A, IMG, naira } from './data.js';
 
 function RexBadge({ size = 48 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 120 120" role="img" aria-label="Rex Grill Shawarma">
-      <circle cx="60" cy="60" r="58" fill="#fff" />
-      <circle cx="60" cy="60" r="52" fill="#D71920" />
-      <circle cx="60" cy="60" r="46" fill="none" stroke="#fff" strokeWidth="1.5" strokeDasharray="3 3" opacity=".7" />
-      <path d="M38 33 l6 7 6-9 6 9 6-9 6 9 6-7 -3 12 h-30z" fill="#F2B01E" />
-      <text x="60" y="68" textAnchor="middle" fontFamily="Cabinet Grotesk, sans-serif" fontWeight="800" fontSize="30" fill="#fff" letterSpacing="-1">Rex</text>
-      <rect x="18" y="74" width="84" height="16" rx="4" fill="#fff" />
-      <text x="60" y="86" textAnchor="middle" fontFamily="Satoshi, sans-serif" fontWeight="700" fontSize="10" fill="#D71920" letterSpacing="2">SHAWARMA</text>
-    </svg>
-  );
+  return <img className="logo" src={`${IMG}logo-badge.png`} width={size} height={size} alt="Rex Grill Shawarma" />;
 }
 const Icon = ({ i, className = '' }) => <img className={'ico ' + className} src={`${A}icon-${i}.png`} alt="" width={44} height={44} loading="lazy" />;
 
@@ -60,7 +50,8 @@ function Hero() {
         </div>
       </div>
       <figure className="hero__media">
-        <img src={`${A}wrap.webp`} srcSet={`${A}wrap-s.webp 560w, ${A}wrap.webp 1000w`} sizes="(max-width: 980px) 260px, 460px" alt="A Rex chicken shawarma with sausage in its paper sleeve" width={1000} height={2133} fetchPriority="high" />
+        <img className="hero__photo" src={`${IMG}rex-wrap.jpg`} alt="A Rex grilled chicken shawarma with sausage" width={852} height={797} fetchPriority="high" />
+        <img className="hero__photo2" src={`${IMG}rex-closeup.jpg`} alt="Inside a Rex shawarma: sausage, chicken and fresh vegetables" width={426} height={396} loading="lazy" />
         <figcaption className="hero__ticket" aria-hidden="true"><span>Rex Grill, Uyo</span><b>4.5 on Google</b><span>22 reviews</span></figcaption>
       </figure>
     </section>
