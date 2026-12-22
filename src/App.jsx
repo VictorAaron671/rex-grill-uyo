@@ -253,6 +253,7 @@ export default function App() {
 
   return (
     <div className="rex">
+      <div className="demo-bar">Demo website for Rex Grill Shawarma. Menu and prices are samples.</div>
       <Nav count={count} onCart={openCart} />
       <main>
         <Hero />
