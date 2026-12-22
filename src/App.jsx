@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MENU, ALL, REVIEWS, WA, PHONE_DISPLAY, PHONE_TEL, A, IMG, naira } from './data.js';
+import { WRAP_BLUR, WRAP_RATIO } from './generated.js';
 
 function RexBadge({ size = 48 }) {
-  return <img className="logo" src={`${IMG}logo-badge.png`} width={size} height={size} alt="Rex Grill Shawarma" />;
+  return <img className="logo" src={`${IMG}logo-96.webp`} srcSet={`${IMG}logo-96.webp 96w, ${IMG}logo-192.webp 192w`} sizes={`${size}px`} width={size} height={size} alt="Rex Grill Shawarma" />;
 }
 const Icon = ({ i, className = '' }) => <img className={'ico ' + className} src={`${A}icon-${i}.png`} alt="" width={44} height={44} loading="lazy" />;
 
@@ -38,6 +39,23 @@ function OrderNow() {
   return <a ref={ref} href="#menu" className="cta-order">Order now <span className="cta-order__arrow" aria-hidden="true">&rarr;</span></a>;
 }
 
+function HeroWrap() {
+  const [ok, setOk] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    const img = ref.current;
+    if (!img) return;
+    const show = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => setOk(true));
+    if (img.complete && img.naturalWidth) show(); else img.addEventListener('load', show, { once: true });
+  }, []);
+  return (
+    <figure className={'hero__media' + (ok ? ' is-loaded' : '')} style={{ aspectRatio: String(WRAP_RATIO), backgroundImage: WRAP_BLUR ? `url(${WRAP_BLUR})` : 'none' }}>
+      <img ref={ref} src={`${A}wrap-720.webp`} srcSet={`${A}wrap-420.webp 420w, ${A}wrap-720.webp 720w`} sizes="(max-width: 980px) 220px, 360px" alt="A Rex chicken shawarma with sausage in its paper sleeve" fetchPriority="high" decoding="async" />
+      <figcaption className="hero__ticket" aria-hidden="true"><span>Rex Grill, Uyo</span><b>4.5 on Google</b><span>22 reviews</span></figcaption>
+    </figure>
+  );
+}
+
 function Hero() {
   return (
     <section className="hero" id="top">
@@ -49,11 +67,7 @@ function Hero() {
           <a className="cta-call" href={`tel:${PHONE_TEL}`}>Call {PHONE_DISPLAY}</a>
         </div>
       </div>
-      <figure className="hero__media">
-        <img className="hero__photo" src={`${IMG}rex-wrap.jpg`} alt="A Rex grilled chicken shawarma with sausage" width={852} height={797} fetchPriority="high" />
-        <img className="hero__photo2" src={`${IMG}rex-closeup.jpg`} alt="Inside a Rex shawarma: sausage, chicken and fresh vegetables" width={426} height={396} loading="lazy" />
-        <figcaption className="hero__ticket" aria-hidden="true"><span>Rex Grill, Uyo</span><b>4.5 on Google</b><span>22 reviews</span></figcaption>
-      </figure>
+      <HeroWrap />
     </section>
   );
 }

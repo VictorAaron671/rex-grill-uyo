@@ -16,18 +16,24 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" as="image" href="/rex-grill-uyo/img/rex-wrap.jpg" />
+    <link rel="preload" as="image" href="/rex-grill-uyo/assets/wrap-420.webp" media="(max-width: 980px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/rex-grill-uyo/assets/wrap-720.webp" media="(min-width: 981px)" fetchpriority="high" />
+    <link rel="preload" as="font" type="font/woff2" href="/rex-grill-uyo/assets/cab-800.woff2" crossorigin />
     <style>
       @font-face{font-family:"Cabinet Grotesk";src:url(/rex-grill-uyo/assets/cab-700.woff2) format("woff2");font-weight:700;font-display:swap}
       @font-face{font-family:"Cabinet Grotesk";src:url(/rex-grill-uyo/assets/cab-800.woff2) format("woff2");font-weight:800;font-display:swap}
       @font-face{font-family:"Satoshi";src:url(/rex-grill-uyo/assets/sat-400.woff2) format("woff2");font-weight:400;font-display:swap}
       @font-face{font-family:"Satoshi";src:url(/rex-grill-uyo/assets/sat-500.woff2) format("woff2");font-weight:500;font-display:swap}
       @font-face{font-family:"Satoshi";src:url(/rex-grill-uyo/assets/sat-700.woff2) format("woff2");font-weight:700;font-display:swap}
-      body{margin:0}
+      body{margin:0;background:#D71920}
+      .boot{min-height:100vh;background:#D71920;color:#fff;font-family:"Cabinet Grotesk",system-ui,sans-serif;padding:150px 6vw 0;box-sizing:border-box}
+      .boot img{position:fixed;top:44px;left:6vw;width:46px;height:46px;border-radius:50%}
+      .boot h1{font-weight:800;font-size:clamp(52px,7.4vw,116px);line-height:.92;letter-spacing:-.045em;margin:0;max-width:11ch}
+      .boot p{font-family:system-ui,sans-serif;font-size:18px;opacity:.92;margin:28px 0 0}
     </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot"><img src="/rex-grill-uyo/img/logo-96.webp" alt="" /><h1>Uyo&apos;s shawarma, grilled hot.</h1><p>Order in minutes. Made fresh on Uruan Street.</p></div></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
