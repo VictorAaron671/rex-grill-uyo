@@ -8,6 +8,7 @@ WRAP = CDN + "hf_20261222_152547_33207faf-5972-4f55-894d-fb8c6a88c7ec.png"   # r
 RED = CDN + "hf_20261222_152404_3b3bbd1e-caa8-4bdc-a149-54824cb7fbe0.png"    # real wrap, studio re-grade on red
 ICONS = CDN + "hf_20261222_152401_8f620f31-b1ee-4b0b-95e4-53ff10ba9daa.png"  # custom icon set
 OUT = "public/assets/"
+import os; os.makedirs(OUT, exist_ok=True)
 
 def get(url):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
