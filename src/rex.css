@@ -11,6 +11,7 @@ html{scroll-behavior:smooth;scroll-padding-top:116px}
 .ico{width:44px;height:44px;object-fit:contain;flex:none}
 
 .demo-bar{position:fixed;inset:0 0 auto;z-index:51;height:32px;display:flex;align-items:center;justify-content:center;padding:0 12px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;text-align:center;line-height:1.2}
+.demo-short{display:none}
 .nav{position:fixed;top:32px;left:0;right:0;z-index:50;display:flex;align-items:center;gap:36px;height:76px;padding:0 clamp(16px,4vw,48px);transition:background .35s var(--ease),box-shadow .35s}
 .nav--solid{background:rgba(215,25,32,.95);backdrop-filter:blur(12px);box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
 .nav__brand svg{display:block;transition:transform .6s var(--ease)}
@@ -145,7 +146,8 @@ html{scroll-behavior:smooth;scroll-padding-top:116px}
   .nav__links{display:none}
   .nav__cart span{display:none}
   .hero{grid-template-columns:1fr;padding-top:130px;min-height:auto}
-  .demo-bar{font-size:12px}
+  .demo-long{display:none}
+  .demo-short{display:inline!important}
   .hero__copy{padding-bottom:0}
   .hero__media{justify-self:end;margin-top:-6px}
   .hero__media img{height:min(50dvh,420px)}
